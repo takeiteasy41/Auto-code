@@ -1,0 +1,12 @@
+{
+  "name": "demo-workspace",
+  "private": true,
+  "type": "module",
+  "description": "Small demo workspace for the AutoCode Demo-MVP flow.",
+  "scripts": {
+    "demo": "node src/index.js",
+    "test": "node --test",
+    "seed-bug": "node tools/seedBug.js",
+    "seed-fix": "node tools/seedFix.js"
+  }
+}

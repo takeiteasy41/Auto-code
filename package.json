@@ -1,0 +1,70 @@
+{
+  "name": "auto-code",
+  "version": "0.1.0",
+  "description": "A coding agent CLI for repository understanding, task execution, and verification.",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
+  "bin": {
+    "auto-code": "./dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "start": "node dist/index.js",
+    "setup:local": "npm run build && npm link",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "verify:demo-mvp-smoke": "node dist/runtime/demoMvpSmoke.js",
+    "verify:demo-real-provider": "node dist/runtime/demoRealProviderSmoke.js",
+    "verify:graph-runtime-p2": "tsx src/runtime/graphRuntimeP2Smoke.ts",
+    "verify:single-agent-verification-gate-smoke": "node dist/runtime/singleAgentVerificationGateSmoke.js",
+    "verify:single-agent-recovery-budget-smoke": "node dist/runtime/singleAgentRecoveryBudgetSmoke.js",
+    "verify:structured-retry-target-observability-smoke": "node dist/runtime/structuredRetryTargetObservabilitySmoke.js",
+    "verify:swebench-verification-plan-smoke": "node dist/runtime/verificationPlanSweBenchSmoke.js",
+    "verify:model-adapter-smoke": "node dist/adapters/model/openaiCompatibleSmoke.js",
+    "verify:agent-protocol-recovery-smoke": "node dist/core/agentProtocolRecoverySmoke.js",
+    "verify:structured-retry-target-gate-smoke": "node dist/core/structuredRetryTargetGateSmoke.js",
+    "verify:evidence-shape-matrix-smoke": "node dist/core/evidenceShapeMatrixSmoke.js",
+    "verify:wrapper-structured-retry-integration-smoke": "node dist/core/wrapperStructuredRetryIntegrationSmoke.js",
+    "verify:protocol-parser-smoke": "node dist/core/protocolParserSmoke.js",
+    "verify:grep-fallback-smoke": "node dist/tools/grepFallbackSmoke.js",
+    "verify:apply-patch-recovery-smoke": "node dist/tools/applyPatchRecoverySmoke.js",
+    "verify:python-edit-safety-smoke": "node dist/tools/pythonEditSafetySmoke.js",
+    "verify:failure-telemetry-smoke": "node dist/runtime/failureTelemetrySmoke.js",
+    "verify:package-install-smoke": "node dist/runtime/packageInstallSmoke.js",
+    "verify:tui-open-smoke": "node dist/runtime/tuiOpenSmoke.js",
+    "verify:tui-slash-smoke": "node dist/runtime/tuiSlashSmoke.js",
+    "verify:tui-fold-smoke": "node dist/runtime/tuiFoldSmoke.js",
+    "verify:tui-detail-scroll-smoke": "node dist/runtime/tuiDetailScrollSmoke.js",
+    "verify:tui-input-smoke": "node dist/runtime/tuiInputSmoke.js",
+    "verify:tui-navigation-smoke": "node dist/runtime/tuiNavigationSmoke.js",
+    "verify:change-ledger-smoke": "node dist/runtime/tuiChangeLedgerSmoke.js",
+    "verify:undo-smoke": "node dist/runtime/tuiUndoSmoke.js",
+    "verify:git-adapter-smoke": "tsx src/runtime/gitAdapterSmoke.ts",
+    "verify:tui-search-smoke": "node dist/runtime/tuiSearchSmoke.js",
+    "verify:tui-session-restore-smoke": "node dist/runtime/tuiSessionRestoreSmoke.js",
+    "verify:chat-slash-smoke": "node dist/runtime/chatSlashSmoke.js",
+    "verify:p3-h1-project-model": "tsx src/repo/repositoryProjectModelConsistencySmoke.ts",
+    "verify:p3-h1-real-workspaces": "tsx src/repo/repositoryProjectModelRealWorkspaceSmoke.ts",
+    "verify:p3-h2-owner-root": "node dist/repo/repositoryOwnerRootConsistencySmoke.js",
+    "verify:p3-h2-real-workspaces": "tsx src/repo/repositoryOwnerRootRealWorkspaceSmoke.ts",
+    "verify:p3-h3-real-workspaces": "tsx src/repo/repositorySymbolGraphRealWorkspaceSmoke.ts",
+    "verify:p3-h4-real-workspaces": "tsx src/repo/repositoryKnowledgeRealWorkspaceSmoke.ts",
+    "verify:p3-h4-knowledge-snapshot": "tsx src/repo/repositoryKnowledgeSnapshotConsistencySmoke.ts",
+    "verify:workspace-ignore-smoke": "node dist/repo/workspaceIgnoreSmoke.js",
+    "verify:lightweight-text-edge-smoke": "node dist/repo/repositoryLightweightTextReferenceEdgesSmoke.js"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "typescript": "^5.8.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsx": "^4.20.0"
+  }
+}

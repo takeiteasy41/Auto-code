@@ -1,0 +1,30 @@
+{
+  "instance_id": "example__repo-123",
+  "repo_path": "C:/example/swebench-eval/workspaces/example__repo-123",
+  "problem_statement": "Fix the failing behavior described by the SWE-bench instance.",
+  "hints_text": "Optional free-form hints from the dataset or your own notes.",
+  "verified_findings": [
+    "Optional oracle-aligned or locally verified semantic findings to prioritize.",
+    "Use this when eval.sh/report.json/test_output.txt already established concrete invariants."
+  ],
+  "implementation_guardrails": [
+    "Optional high-priority implementation constraints.",
+    "Use this for explicit anti-patterns or proof obligations before accepting a narrower file-local patch."
+  ],
+  "required_changed_files": [
+    "Optional machine-checked file coverage requirements for an acceptable patch."
+  ],
+  "pre_submit_verification_commands": [
+    "Optional wrapper-side verification commands that must pass before a prediction is accepted."
+  ],
+  "prompt_profile": "richer_hints",
+  "FAIL_TO_PASS": [
+    "tests/example_test.py::test_regression_case"
+  ],
+  "PASS_TO_PASS": [
+    "tests/example_test.py::test_existing_behavior"
+  ],
+  "verification_commands": [
+    "python -m pytest -xvs tests/example_test.py::test_regression_case"
+  ]
+}
